@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# Dev entrypoint (macOS/Linux): run the yta CLI from this repo via uv.
+# Inside dist/ this file is replaced by the packaged binary (scripts/package.*).
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+exec uv run --project "$ROOT" yta "$@"

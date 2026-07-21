@@ -1,0 +1,55 @@
+{
+  "manifestVersion": 1,
+  "id": "com.brks.yta",
+  "name": "YTA",
+  "description": "YouTube data fetcher the agent drives: transcripts, search, metadata, comments, channels.",
+  "about": "A headless clapp. There is no GUI: the agent operates the yta CLI directly — search YouTube, list a channel, fetch a video's transcript, metadata, or comments as grep-able text or JSON, with a disk cache and a parseable error taxonomy. The app process only keeps the Clatch instance contract (register/ping/shutdown).",
+  "tags": [
+    "youtube",
+    "research",
+    "cli",
+    "headless"
+  ],
+  "version": "0.1.0",
+  "protocol": 1,
+  "icon": "assets/icon.png",
+  "launch": {
+    "windows": "bin/yta.cmd",
+    "macos": "bin/yta",
+    "linux": "bin/yta",
+    "args": [
+      "app"
+    ]
+  },
+  "connector": {
+    "cli": "yta",
+    "cliBin": "bin/yta",
+    "commands": [
+      {
+        "name": "search",
+        "about": "search YouTube: title | channel | views | duration | date | url per line"
+      },
+      {
+        "name": "channel",
+        "about": "list a channel's recent videos, newest first"
+      },
+      {
+        "name": "meta",
+        "about": "video metadata as key: value lines (title, channel, date, views, likes, tags)"
+      },
+      {
+        "name": "transcript",
+        "about": "fetch a video transcript, deduplicated, one line per cue"
+      },
+      {
+        "name": "comments",
+        "about": "fetch comments: [likes] author (date): text, replies prefixed >"
+      },
+      {
+        "name": "cache",
+        "about": "inspect or clear the disk cache (~/.yta/cache)"
+      }
+    ],
+    "signals": []
+  }
+}

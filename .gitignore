@@ -1,0 +1,18 @@
+# python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# build outputs (PyInstaller work dir + the installable dist folder)
+build/
+dist/
+*.clapp
+
+# agent data dumps (yta -o transcript.txt / comments.txt)
+*.txt
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+# POSIX scripts must stay LF or they break on macOS/Linux (`env sh\r`)
+*.sh text eol=lf
+bin/yta text eol=lf
+
+# Windows scripts stay CRLF
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
+* text=auto
+*.png binary
