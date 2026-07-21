@@ -405,15 +405,25 @@ def cache_clear():
 
 
 @app.command("app", hidden=True)
-def app_mode():
+def app_mode(
+    control_addr: Optional[str] = typer.Option(
+        None,
+        "--control-addr",
+        help="Dev only: hand-wire the Clatch control pipe address (no instance token).",
+    ),
+):
     """Run as the Clatch app process (headless service).
 
     Launched by Clatch via `clatch run <id>` / the manifest's `launch` entry —
     not an agent verb, hence hidden from --help. Registers on the control
     pipe, answers pings, exits on shutdown.
     """
+    import os
+
     from .clatch.runner import run_app
 
+    if control_addr:
+        os.environ["CLATCH_CONTROL_ADDR"] = control_addr
     run_app()
 
 

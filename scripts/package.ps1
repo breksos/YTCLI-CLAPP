@@ -25,6 +25,9 @@ json.dump(m, open("dist/clatch.json", "w", encoding="utf-8"), indent=2, ensure_a
 
     New-Item -ItemType Directory -Force "$root\dist\assets" | Out-Null
     Copy-Item "$root\assets\icon.png" "$root\dist\assets\icon.png"
+    if (Test-Path "$root\THIRD_PARTY_NOTICES.md") {
+        Copy-Item "$root\THIRD_PARTY_NOTICES.md" "$root\dist\THIRD_PARTY_NOTICES.md"
+    }
     Write-Host "$root\dist"
 } finally {
     Pop-Location

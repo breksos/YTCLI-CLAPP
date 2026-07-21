@@ -189,20 +189,24 @@ class ControlPipe:
 
     def emit_signal(self, name: str, target: Iterable[str] = (), payload: Optional[dict] = None) -> None:
         """Fire-and-forget notice to the agent (unused by yta — no signals
-        declared — kept for forks). Empty target = broadcast."""
+        declared — kept for forks). Empty target = broadcast. Like the Swift
+        original's `guard fd >= 0`, a dead pipe drops the signal silently."""
         self._seq += 1
-        self._send(
-            {
-                "jsonrpc": "2.0",
-                "method": "app.signal",
-                "params": {
-                    "name": name,
-                    "seq": self._seq,
-                    "payload": payload or {},
-                    "target": list(target),
-                },
-            }
-        )
+        try:
+            self._send(
+                {
+                    "jsonrpc": "2.0",
+                    "method": "app.signal",
+                    "params": {
+                        "name": name,
+                        "seq": self._seq,
+                        "payload": payload or {},
+                        "target": list(target),
+                    },
+                }
+            )
+        except (OSError, ValueError):
+            pass  # fire-and-forget: the launcher being gone must not crash the app
 
     # MARK: framing
 

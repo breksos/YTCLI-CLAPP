@@ -12,5 +12,6 @@ uv run --with pyinstaller pyinstaller --onefile --name yta \
 cp clatch.json dist/clatch.json
 mkdir -p dist/assets
 cp assets/icon.png dist/assets/icon.png
+[ -f THIRD_PARTY_NOTICES.md ] && cp THIRD_PARTY_NOTICES.md dist/THIRD_PARTY_NOTICES.md
 chmod +x dist/bin/yta
 printf '%s\n' "$ROOT/dist"

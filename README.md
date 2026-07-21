@@ -116,3 +116,10 @@ it — `scripts/verify.*` is your guard. To rename the app, edit both files plus
 > Built against the Clatch app-developer contract as documented by
 > clapp-template (macOS reference implementation). The normative specs live in
 > the Clatch repo under `reference/` — specs win.
+
+## License
+
+Apache-2.0 ([LICENSE](LICENSE)). The Clatch transport layer
+(`src/yta/clatch/bootstrap.py`, `control_pipe.py`) is ported from the
+Apache-2.0 clapp-template — see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
