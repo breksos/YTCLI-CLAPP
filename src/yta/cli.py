@@ -35,7 +35,8 @@ app = typer.Typer(
         "line on stderr: error[<code>]: <message> (hint: ...), with distinct exit "
         "codes: 2 usage, 3 unavailable, 4 age-restricted, 5 no transcript, "
         "6 blocked/rate-limited, 7 network. Results are cached under ~/.yta/cache; "
-        "use --refresh to force a refetch."
+        "use --refresh to force a refetch. Video IDs starting with '-' must be "
+        "escaped with '--' (e.g. yta meta -- -wtIMTCHWuI) or passed as a full URL."
     ),
 )
 

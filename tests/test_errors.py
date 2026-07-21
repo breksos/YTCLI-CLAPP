@@ -28,6 +28,17 @@ from yta.errors import (
         ("ERROR: This video has been removed by the uploader", UnavailableError),
         ("ERROR: Join this channel to get access to members-only content", UnavailableError),
         ("The account associated with this video has been terminated", UnavailableError),
+        ("ERROR: [youtube] e_04ZrNroTo: This video is not available", UnavailableError),
+        # live / upcoming content (report.md F2)
+        ("ERROR: [youtube] jfKfPfyJRdk: This live stream recording is not available.", UnavailableError),
+        ("ERROR: This live event will begin in a few moments", UnavailableError),
+        ("ERROR: Premieres in 2 hours", UnavailableError),
+        # nonexistent channel handle (report.md F3)
+        (
+            "ERROR: [youtube:tab] @nosuchhandle/videos: Unable to download API page: "
+            "HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)",
+            UnavailableError,
+        ),
         # usage
         ("ERROR: Unsupported URL: https://example.com/foo", UsageError),
         ("'watch?v' is not a valid URL", UsageError),

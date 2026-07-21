@@ -18,6 +18,8 @@ there is no GUI and it emits no signals.
 
 All commands accept `--json` (structured output), `-o FILE` (write to file),
 and `--refresh` (bypass cache). Bare 11-char video IDs work anywhere a URL does.
+**IDs starting with `-`** look like flags to the parser — escape them with `--`
+(`yta meta -- -wtIMTCHWuI`) or pass the full URL instead.
 
 (`yta app` is not for you — it is the headless process Clatch launches to keep
 the instance alive. Never run it from your shell; it blocks.)

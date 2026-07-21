@@ -90,16 +90,34 @@ def classify(raw: str) -> YtaError:
         return UnavailableError("video is private", hint="skip this video")
     if "members-only" in low or "join this channel" in low:
         return UnavailableError("video is members-only", hint="skip this video")
+    # live content: check BEFORE the generic "is not available" pattern, whose
+    # text these messages also contain
+    if (
+        "live stream recording is not available" in low
+        or "live event will begin" in low
+        or "premieres in" in low
+    ):
+        return UnavailableError(
+            "live or upcoming content (no VOD/transcript available)",
+            hint="live streams and premieres cannot be fetched; skip this video",
+        )
     if (
         "video unavailable" in low
         or "no longer available" in low
         or "has been removed" in low
         or "account associated with this video has been terminated" in low
         or "does not exist" in low
+        or "is not available" in low  # e.g. kids-content: "This video is not available"
     ):
         return UnavailableError("video is unavailable (removed or does not exist)", hint="skip this video")
     if "unsupported url" in low or "is not a valid url" in low or "invalid url" in low:
         return UsageError("not a valid or supported YouTube URL", hint="pass a watch/shorts/channel URL or a video ID")
+    if "http error 404" in low:
+        return UnavailableError(
+            "not found (nonexistent channel handle, playlist, or resource)",
+            hint="for channels: find the real handle via `yta search \"creator\"` then "
+            "`yta meta <video>` -> channel_url",
+        )
     if (
         "getaddrinfo failed" in low
         or "timed out" in low
