@@ -12,15 +12,9 @@ try {
         "$root\scripts\pyi_entry.py"
     if ($LASTEXITCODE -ne 0) { throw "pyinstaller failed" }
 
-    # Rewrite the manifest via Python: PS 5.1's ConvertTo-Json/Out-File emit a
-    # UTF-8 BOM and mis-decode the source, both of which break `clatch validate`.
-    uv run python -c @'
-import json
-m = json.load(open("clatch.json", encoding="utf-8"))
-m["launch"]["windows"] = "bin/yta.exe"
-m["connector"]["cliBin"] = "bin/yta.exe"
-json.dump(m, open("dist/clatch.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
-'@
+    # Rewrite the manifest via Python (not ConvertTo-Json: PS 5.1 emits a UTF-8
+    # BOM and mis-decodes the source, both of which break `clatch validate`).
+    uv run python "$root\scripts\rewrite_manifest.py"
     if ($LASTEXITCODE -ne 0) { throw "manifest rewrite failed" }
 
     New-Item -ItemType Directory -Force "$root\dist\assets" | Out-Null
