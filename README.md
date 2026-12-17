@@ -123,3 +123,8 @@ Apache-2.0 ([LICENSE](LICENSE)). The Clatch transport layer
 (`src/yta/clatch/bootstrap.py`, `control_pipe.py`) is ported from the
 Apache-2.0 clapp-template — see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Related projects
+
+- [YTCLI](https://github.com/breksos/YTCLI) — Standalone YouTube data CLI.
+- [YTAGENT](https://github.com/breksos/YTAGENT) — Research agent that uses YTCLI to answer questions with cited videos.
